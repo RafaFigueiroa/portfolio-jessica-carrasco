@@ -1,21 +1,30 @@
-@import url('https://fonts.googleapis.com/css2?family=Homemade+Apple&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Miniver&family=Montserrat:wght@400;500;600;700&family=Sacramento&display=swap');
 @import "tailwindcss";
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
-h1, h2, h3 { font-family: var(--font-hand); }
+body { margin: 0; overflow-x: hidden; -webkit-font-smoothing: antialiased; font-family: var(--font-body); }
+h1, h2, h3 { font-family: var(--font-hero); }
+#home h1 { font-family: var(--font-hero); font-weight: 400; }
 button, a { color: inherit; }
 button { cursor: pointer; }
+.portfolio-nav, .portfolio-nav * { -webkit-user-select: none !important; user-select: none !important; }
+.portfolio-nav, .portfolio-nav a, .portfolio-nav ::selection { background-color: transparent !important; }
+.portfolio-nav ::selection { color: inherit !important; }
+@media (min-width: 640px) { .portfolio-nav { background-color: transparent !important; } }
 
 .photo-text {
   color: transparent;
-  background: url("/assets/jessica-carrasco-hero.png") center 44% / cover;
+  background: url("/assets/jessica-carrasco-hero-v2.png") center 44% / cover;
   background-clip: text;
   -webkit-background-clip: text;
 }
 
-:root { --font-hand: "Homemade Apple", "Brush Script MT", "Segoe Script", cursive; }
+:root {
+  --font-signature: "Sacramento", "Brush Script MT", "Segoe Script", cursive;
+  --font-body: "Montserrat", Helvetica, Arial, sans-serif;
+  --font-hero: "Miniver", "Sacramento", cursive;
+}
 
 .title-write {
   clip-path: inset(0 100% 0 0);
@@ -56,13 +65,13 @@ button { cursor: pointer; }
 .timeline-card::before,
 .timeline-card::after {
   position: absolute;
-  z-index: -1;
   inset: 0;
   content: "";
   pointer-events: none;
 }
 
 .timeline-card::before {
+  z-index: 0;
   inset: -15%;
   background: radial-gradient(ellipse at 52% 48%, var(--timeline-aura), transparent 66%);
   filter: blur(34px);
@@ -71,10 +80,11 @@ button { cursor: pointer; }
 }
 
 .timeline-card::after {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.58' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.82'/%3E%3C/svg%3E");
-  background-size: 118px 118px;
-  mix-blend-mode: soft-light;
-  opacity: .62;
+  z-index: 1;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.58' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.82'/%3E%3C/svg%3E"), radial-gradient(circle, rgba(40, 28, 21, .38) .65px, transparent .85px);
+  background-size: 118px 118px, 5px 5px;
+  mix-blend-mode: multiply;
+  opacity: .52;
 }
 
 .timeline-card--blue {
@@ -105,7 +115,7 @@ button { cursor: pointer; }
 
 .timeline-card__toggle {
   position: absolute;
-  z-index: 2;
+  z-index: 3;
   top: 18px;
   right: 18px;
   display: grid;
@@ -116,12 +126,13 @@ button { cursor: pointer; }
   border-radius: 50%;
   color: var(--timeline-ink);
   background: rgba(255,255,255,.26);
-  font: 300 23px/1 Helvetica, Arial, sans-serif;
+  font: 300 23px/1 var(--font-body);
   backdrop-filter: blur(8px);
 }
 
 .timeline-card__vector-wrap {
   position: absolute;
+  z-index: 2;
   top: 50%;
   left: 50%;
   display: grid;
@@ -147,6 +158,7 @@ button { cursor: pointer; }
 
 .timeline-card__copy {
   position: absolute;
+  z-index: 2;
   right: 28px;
   bottom: 32px;
   left: 28px;
@@ -156,19 +168,19 @@ button { cursor: pointer; }
 }
 
 .timeline-card__kicker {
-  font: 500 9px/1.4 Helvetica, Arial, sans-serif;
+  font: 500 9px/1.4 var(--font-body);
   letter-spacing: .16em;
   opacity: .75;
 }
 
 .timeline-card__title {
-  font: 400 clamp(34px, 3.2vw, 48px)/1.15 var(--font-hand);
+  font: 400 clamp(34px, 3.2vw, 48px)/1.15 var(--font-hero);
 }
 
 .timeline-card__story {
   display: block;
   max-width: 390px;
-  font: 400 13px/1.7 Helvetica, Arial, sans-serif;
+  font: 400 13px/1.7 var(--font-body);
   clip-path: inset(0 100% 0 0);
   animation: timeline-write 2.8s steps(90, end) var(--write-delay, 0ms) forwards;
 }
@@ -195,6 +207,10 @@ button { cursor: pointer; }
 }
 
 .gallery-roll-reverse { animation-name: gallery-roll-down; animation-duration: 56s; }
+.gallery-fade {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 13%, #000 87%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 13%, #000 87%, transparent 100%);
+}
 
 @keyframes write-title { to { clip-path: inset(0); } }
 @keyframes timeline-outline { to { stroke-dashoffset: 0; } }
@@ -210,4 +226,69 @@ button { cursor: pointer; }
   .gallery-roll { animation-play-state: paused; }
   .timeline-vector, .timeline-vector path, .timeline-card__story { animation: none; stroke-dashoffset: 0; clip-path: none; }
   .timeline-card, .timeline-card::before, .timeline-card__vector-wrap { transition: none; }
+}
+
+.about-composition {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 1360px;
+  margin: 0 auto;
+}
+
+.about-title {
+  width: min(100%, 1120px);
+  margin: 0 auto -12px;
+  padding-right: 7%;
+  font: 400 clamp(48px, 7vw, 94px)/1.05 var(--font-hero);
+  text-align: right;
+  position: relative;
+  z-index: 2;
+  clip-path: inset(0 100% 0 0);
+  will-change: clip-path;
+}
+.about-title--visible { animation: write-title 2.1s steps(40, end) .1s both; }
+.about-paintings { position: relative; width: min(100%, 1120px); height: clamp(340px, 38vw, 480px); }
+.about-painting {
+  position: absolute;
+  width: 32%;
+  aspect-ratio: .88;
+  overflow: hidden;
+  padding: 10px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 9px 18px rgba(36, 22, 27, .13), 0 2px 4px rgba(36, 22, 27, .07);
+  transition: transform .45s ease, box-shadow .45s ease;
+}
+.about-painting__image { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: 4px; }
+.about-painting img { object-fit: cover; }
+.about-painting:hover { z-index: 4; transform: rotate(0) translateY(-8px) scale(1.025); box-shadow: 0 20px 38px rgba(36, 22, 27, .2); }
+.about-painting--1 { z-index: 1; top: 12%; left: 1%; transform: rotate(-4deg); }
+.about-painting--2 { z-index: 2; top: 6%; left: 31.5%; transform: rotate(1.5deg); }
+.about-painting--3 { z-index: 3; top: 13%; right: 4%; transform: rotate(3deg); }
+.about-story {
+  position: relative;
+  z-index: 5;
+  width: min(100%, 700px);
+  margin: 26px auto 0;
+  font: 400 clamp(16px, 1.4vw, 20px)/1.8 var(--font-body);
+  text-align: left;
+  will-change: clip-path;
+}
+
+@media (max-width: 560px) {
+  .about-title { margin-bottom: -4px; padding-right: 4%; }
+  .about-paintings { width: 100%; height: 74vw; min-height: 290px; max-height: 390px; margin: 0 -12px; }
+  .about-painting { width: 37%; padding: 7px; }
+  .about-painting--1 { top: 15%; left: 0; }
+  .about-painting--2 { top: 6%; left: 31.5%; }
+  .about-painting--3 { top: 16%; right: 0; }
+  .about-story { margin-top: 10px; padding: 8px 0 10px; font-size: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-title { clip-path: none; animation: none; }
+  .about-story { clip-path: none !important; }
+  .about-painting { transition: none; }
 }
