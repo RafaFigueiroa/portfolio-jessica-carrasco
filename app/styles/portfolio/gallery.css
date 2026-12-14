@@ -1,0 +1,15 @@
+.gallery-roll {
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  animation: gallery-roll-up 48s linear infinite;
+  animation-delay: var(--delay);
+}
+.gallery-roll-reverse { animation-name: gallery-roll-down; animation-duration: 56s; }
+.gallery-fade {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 13%, #000 87%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 13%, #000 87%, transparent 100%);
+}
+@keyframes gallery-roll-up { to { transform: translateY(calc(-50% - .5rem)); } }
+@keyframes gallery-roll-down { from { transform: translateY(calc(-50% - .5rem)); } to { transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .gallery-roll { animation-play-state: paused; } }

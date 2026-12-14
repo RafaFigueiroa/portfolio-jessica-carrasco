@@ -1,0 +1,16 @@
+#home h1 { font-family: var(--font-hero); font-weight: 400; }
+.photo-text {
+  color: transparent;
+  background-position: center 44%;
+  background-size: cover;
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+.title-write {
+  clip-path: inset(0 100% 0 0);
+  animation: write-title 2.1s steps(48, end) .25s forwards;
+}
+@keyframes write-title { to { clip-path: inset(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .title-write { animation: none; clip-path: none; }
+}

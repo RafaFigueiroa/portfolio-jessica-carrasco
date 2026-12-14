@@ -14,6 +14,23 @@ pnpm dev
 bun dev
 ```
 
+## Admin access
+
+The `/admin` area uses one server-side administrator account. Set these environment variables locally in `.env.local` and in Vercel for the required environments:
+
+```env
+ADMIN_USERNAME=your-admin-username
+ADMIN_PASSWORD=use-a-long-unique-password
+ADMIN_SESSION_SECRET=generate-a-random-secret-with-at-least-32-characters
+GITHUB_TOKEN=your-fine-grained-token
+GITHUB_REPOSITORY=owner/repository
+GITHUB_BRANCH=main
+```
+
+Generate the session secret with `openssl rand -base64 32`. Do not commit `.env.local` or expose these values through variables prefixed with `NEXT_PUBLIC_`. The login remains unavailable until all three values are configured. Sessions expire after eight hours.
+
+The admin can edit site text and gallery titles in English, Portuguese, and Spanish; add or remove images; save a browser-local draft; and publish approved changes to GitHub. New images are converted to WebP, resized to 2,000 px, and compressed to at most about 850 KB. Up to three new images can be included in one publish. The image files and gallery metadata are committed together so each deploy receives a consistent gallery. Create a fine-grained personal access token restricted to this repository with **Contents: Read and write** permission. Keep the token server-side in `.env.local` and as a Vercel environment variable. A successful commit to `main` triggers the Vercel deployment. Translation generation is not yet connected to a provider.
+
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.

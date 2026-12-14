@@ -1,0 +1,20 @@
+.paint-night { overflow: hidden; background: #341329; }
+.paint-night__art { position: relative; display: grid; min-height: 390px; place-items: center; overflow: hidden; background: transparent; }
+.paint-night-deck { position: relative; width: 100%; min-height: 390px; aspect-ratio: 1.04; }
+.paint-night-deck__card { position: absolute; inset: 7% 12%; overflow: hidden; border: 0; border-radius: 14px; background: #49233e; box-shadow: 0 22px 50px #12070f66; touch-action: none; user-select: none; transition: transform .65s cubic-bezier(.2,.8,.2,1), opacity .45s ease, box-shadow .35s ease; }
+.paint-night-deck__card--0 { z-index: 3; cursor: grab; transform: translateX(var(--drag-x, 0px)) rotate(var(--drag-angle, 0deg)); }
+.paint-night-deck__card--0:active { cursor: grabbing; }
+.paint-night-deck__card--0:focus-visible { outline: 3px solid #f4dbe9; outline-offset: 5px; }
+.paint-night-deck__card--exit-left { z-index: 4; transform: translateX(-130%) rotate(-14deg); opacity: 0; pointer-events: none; }
+.paint-night-deck__card--exit-right { z-index: 4; transform: translateX(130%) rotate(14deg); opacity: 0; pointer-events: none; }
+.paint-night-deck__card--enter-left { animation: paint-night-card-enter-left .65s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes paint-night-card-enter-left { from { transform: translateX(-130%) rotate(-14deg); opacity: 0; } to { transform: translateX(0) rotate(0) scale(1); opacity: 1; } }
+.paint-night-deck__card--1 { z-index: 2; transform: translate(18px, 13px) rotate(5deg) scale(.96); }
+.paint-night-deck__card--2 { z-index: 1; transform: translate(36px, 26px) rotate(9deg) scale(.92); }
+.paint-night-deck--dragging .paint-night-deck__card { transition-duration: .12s; }
+@media (max-width: 760px) {
+  .paint-night__art { min-height: 320px; }
+  .paint-night-deck { min-height: 320px; aspect-ratio: 1.08; }
+  .paint-night-deck__card { inset: 6% 10%; }
+}
+@media (prefers-reduced-motion: reduce) { .paint-night-deck__card { transition: none; animation: none !important; } }

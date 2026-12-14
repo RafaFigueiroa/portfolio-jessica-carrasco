@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Jessica Carrasco — artista visual e escritora",
+  title: "Jessica Carrasco — Visual Artist and Writer",
   description:
-    "Portfólio de Jessica Carrasco, artista visual, escritora e professora de arte chilena radicada no Canadá.",
+    "Portfolio of Jessica Carrasco, a Chilean visual artist, writer, and art teacher based in Canada.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="pt-BR">
+    <html lang="en">
       <body>{children}</body>
     </html>
   );

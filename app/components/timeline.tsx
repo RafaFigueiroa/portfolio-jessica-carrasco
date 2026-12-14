@@ -1,34 +1,43 @@
 "use client";
 
 import Image from "next/image";
-import { CSSProperties } from "react";
+import { CSSProperties, useCallback, useState } from "react";
+import { copy, Language } from "./copy";
+import { aboutPaintingIds, defaultAboutPaintings } from "./about-paintings";
+import { galleryItems } from "./gallery-data";
+import ImageViewer from "./portfolio/image-viewer";
 
-const paintings = [
-  { src: "/assets/jessica-pintura-retrato-1.jpeg", alt: "Retrato pintado por Jessica, com cabelos escuros e olhar expressivo" },
-  { src: "/assets/jessica-pintura-retrato-2.jpeg", alt: "Pintura de dois rostos em tons terrosos" },
-  { src: "/assets/jessica-pintura-retrato-3.jpeg", alt: "Retrato pintado por Jessica, com trança e fundo claro" },
-];
-
-const story = "Jessica nasceu em Cerro Navia, Santiago, no Chile. Desde pequena, adorava desenhar, mas sua paixão foi sufocada por um sistema escolar rígido. Em 2005, mudou-se para o Canadá e, em uma nova terra, reconectou-se com a arte e encontrou espaço para continuar criando. Hoje é mãe de uma filha adolescente, artista visual, escritora e professora de arte. Publicou três livros infantis e um livro de poesia.";
-
-export default function Timeline({ revealProgress, textColor }: { revealProgress: number; textColor: string }) {
+export default function Timeline({ revealProgress, textColor, language }: { revealProgress: number; textColor: string; language: Language }) {
+  const text = copy[language];
+  const paintings = aboutPaintingIds.map((id, index) => {
+    const galleryPainting = galleryItems.find((item) => item.id === id);
+    return galleryPainting
+      ? { src: galleryPainting.src, alt: galleryPainting.title[language], title: galleryPainting.title[language], description: galleryPainting.description?.[language] }
+      : { ...(defaultAboutPaintings.find((painting) => painting.id === id) ?? defaultAboutPaintings[index]), alt: (defaultAboutPaintings.find((painting) => painting.id === id) ?? defaultAboutPaintings[index]).alt[language], title: text.paintings, description: (defaultAboutPaintings.find((painting) => painting.id === id) ?? defaultAboutPaintings[index]).alt[language] };
+  });
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const selectedPainting = selectedIndex === null ? null : paintings[selectedIndex];
+  const closeViewer = useCallback(() => setSelectedIndex(null), []);
+  const previousPainting = useCallback(() => setSelectedIndex((current) => current === null ? null : (current - 1 + paintings.length) % paintings.length), [paintings.length]);
+  const nextPainting = useCallback(() => setSelectedIndex((current) => current === null ? null : (current + 1) % paintings.length), [paintings.length]);
   const storyStyle = {
     clipPath: `inset(0 ${(1 - revealProgress) * 100}% 0 0)`,
   } as CSSProperties;
 
   return (
     <div className="about-composition">
-      <h2 className={`about-title${revealProgress > .02 ? " about-title--visible" : ""}`} style={{ color: textColor }}>Sobre Jessica</h2>
-      <div className="about-paintings" aria-label="Pinturas de Jessica Carrasco">
+      <h2 className={`about-title${revealProgress > .02 ? " about-title--visible" : ""}`} style={{ color: textColor }}>{text.aboutJessica}</h2>
+      <div className="about-paintings" aria-label={text.paintings}>
         {paintings.map((painting, index) => (
           <figure className={`about-painting about-painting--${index + 1}`} key={painting.src}>
-            <div className="about-painting__image">
+            <button type="button" className="about-painting__image cursor-zoom-in" aria-label={`${text.paintings}: ${painting.title}`} onClick={() => setSelectedIndex(index)}>
               <Image src={painting.src} alt={painting.alt} fill sizes="(max-width: 640px) 50vw, 26vw" />
-            </div>
+            </button>
           </figure>
         ))}
       </div>
-      <p className="about-story" style={{ ...storyStyle, color: textColor }}>{story}</p>
+      <p className="about-story" style={{ ...storyStyle, color: textColor }}>{text.story}</p>
+      {selectedPainting && <ImageViewer src={selectedPainting.src} alt={selectedPainting.alt} title={selectedPainting.title} description={selectedPainting.description} closeLabel={text.close} previousLabel={text.imagePrevious} nextLabel={text.imageNext} hasMultipleImages={paintings.length > 1} onClose={closeViewer} onPrevious={previousPainting} onNext={nextPainting} />}
     </div>
   );
 }

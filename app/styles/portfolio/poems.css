@@ -1,0 +1,6 @@
+.poems-section { background: #fff; color: #3a2038; }
+.poems-section__list { display: grid; gap: 36px; }
+.poems-section__poem { max-width: 760px; border-bottom: 1px solid #55052d20; padding-bottom: 28px; }
+.poems-section__poem h3 { color: #55052d; font-size: clamp(20px, 3vw, 30px); }
+.poems-section__poem p { margin-top: 14px; color: #514354; font-family: var(--font-signature); font-size: clamp(20px, 2.6vw, 28px); line-height: 1.75; white-space: pre-line; }
+.poems-section__empty { color: #756b76; font-size: 14px; }
