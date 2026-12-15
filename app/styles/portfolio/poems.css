@@ -1,6 +1,21 @@
 .poems-section { background: #fff; color: #3a2038; }
-.poems-section__list { display: grid; gap: 36px; }
-.poems-section__poem { max-width: 760px; border-bottom: 1px solid #55052d20; padding-bottom: 28px; }
-.poems-section__poem h3 { color: #55052d; font-size: clamp(20px, 3vw, 30px); }
-.poems-section__poem p { margin-top: 14px; color: #514354; font-family: var(--font-signature); font-size: clamp(20px, 2.6vw, 28px); line-height: 1.75; white-space: pre-line; }
+.poems-carousel { width: 100%; }
+.poems-carousel__slide { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); align-items: center; gap: clamp(24px, 5vw, 72px); min-height: 420px; border-bottom: 1px solid #55052d20; padding-bottom: clamp(26px, 5vw, 54px); }
+.poems-carousel__visual { position: relative; display: grid; min-height: 360px; aspect-ratio: 1.15; place-items: center; overflow: hidden; border-radius: 12px; background: #f5f0f6; }
+.poems-carousel__copy { min-width: 0; }
+.poems-carousel__copy h3 { color: #55052d; font-size: clamp(20px, 3vw, 30px); }
+.poems-carousel__body { margin-top: 14px; color: #514354; font-family: var(--font-signature); font-size: clamp(20px, 2.6vw, 28px); line-height: 1.75; white-space: pre-line; }
+.poems-carousel__controls { display: flex; align-items: center; justify-content: flex-end; gap: 10px; padding-top: 18px; }
+.poems-carousel__control { display: grid; width: 44px; height: 44px; place-items: center; border: 1px solid #55052d40; border-radius: 50%; background: white; color: #55052d; cursor: pointer; }
+.poems-carousel__control svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.poems-carousel__control:hover { background: #55052d; color: white; }
+.poems-carousel__control:focus-visible, .poems-carousel__toggle:focus-visible { outline: 3px solid #55052d; outline-offset: 3px; }
+.poems-carousel__counter { min-width: 48px; color: #756b76; font-size: 11px; font-variant-numeric: tabular-nums; text-align: center; }
+.poems-carousel__toggle { border: 1px solid #55052d40; border-radius: 999px; background: transparent; padding: 10px 14px; color: #55052d; font-size: 11px; font-weight: 600; cursor: pointer; }
 .poems-section__empty { color: #756b76; font-size: 14px; }
+@media (max-width: 760px) {
+  .poems-carousel__slide { grid-template-columns: 1fr; gap: 22px; min-height: 0; }
+  .poems-carousel__visual { min-height: 300px; aspect-ratio: 1.05; }
+  .poems-carousel__controls { justify-content: center; flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) { .poems-carousel__control, .poems-carousel__toggle { scroll-behavior: auto; } }

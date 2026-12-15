@@ -3,7 +3,6 @@
 import { CSSProperties, useEffect, useRef, useState } from "react";
 import { Language } from "./copy";
 import AboutSection from "./portfolio/about-section";
-import BooksSection from "./portfolio/books-section";
 import ContactSection from "./portfolio/contact-section";
 import GallerySection from "./portfolio/gallery-section";
 import HeroSection from "./portfolio/hero-section";
@@ -69,7 +68,6 @@ export default function Portfolio() {
       <GallerySection sectionRef={galleryRef} backgroundColor={transitionBackground} textColor={aboutInk} copyColor={galleryCopyColor} language={language} />
       <StudentArtworkSection language={language} />
       <PaintNightSection language={language} />
-      <BooksSection language={language} />
       <PoemsSection language={language} />
       <ContactSection language={language} />
     </main>

@@ -1,0 +1,6 @@
+/* Scrollbar steppers in a background modal can paint over the fullscreen viewer on Windows. */
+html.image-viewer-open [role="dialog"]:not(.image-viewer) { scrollbar-width: none; }
+html.image-viewer-open [role="dialog"]:not(.image-viewer)::-webkit-scrollbar,
+html.image-viewer-open [role="dialog"]:not(.image-viewer)::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+.image-viewer__caption { scrollbar-width: none; }
+.image-viewer__caption::-webkit-scrollbar { display: none; width: 0; height: 0; }

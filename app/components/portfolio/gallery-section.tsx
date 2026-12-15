@@ -6,6 +6,7 @@ import { copy, Language } from "../copy";
 import { galleryItems, GalleryItem } from "../gallery-data";
 import ImageViewer from "./image-viewer";
 import SectionCurve from "./section-curve";
+import WritingTitle from "./writing-title";
 
 function RollingColumn({ items, language, reverse = false, delay = "0s", onSelect, srcForItem = (item) => item.src }: { items: GalleryItem[]; language: Language; reverse?: boolean; delay?: string; onSelect?: (item: GalleryItem) => void; srcForItem?: (item: GalleryItem) => string }) {
   return <div className="gallery-fade h-full overflow-hidden"><div className={reverse ? "gallery-roll gallery-roll-reverse" : "gallery-roll"} style={{ "--delay": delay, animationDuration: `${(reverse ? 56 : 48) * items.length / 3}s` } as CSSProperties}>
@@ -59,7 +60,7 @@ function GallerySection({ backgroundColor, textColor, copyColor, language, secti
     <SectionCurve edge="bottom" fill="#f5f0f6" />
     <div className="relative left-1/2 z-10 grid h-[min(82vw,980px)] min-h-[680px] w-screen -translate-x-1/2 grid-cols-[35%_16.25%_16.25%_16.25%_16.25%] gap-2 overflow-hidden py-2 pl-2 pr-[clamp(24px,4vw,64px)] max-lg:grid-cols-[35%_32.5%_32.5%] max-sm:left-0 max-sm:h-[620px] max-sm:min-h-0 max-sm:w-full max-sm:translate-x-0 max-sm:grid-cols-2 max-sm:gap-2 max-sm:pr-5" style={{ backgroundColor }}>
       <div className="flex flex-col justify-center rounded-[12px] p-[clamp(22px,4vw,58px)] max-sm:col-span-2 max-sm:min-h-[210px] max-sm:p-6" style={{ color: textColor }}>
-        <h2 className="text-[clamp(42px,5.8vw,82px)] font-normal leading-none tracking-[-.055em]" style={{ color: textColor }}>{text.gallery}</h2>
+        <WritingTitle className="text-[clamp(42px,5.8vw,82px)] font-normal leading-none tracking-[-.055em]" style={{ color: textColor }}>{text.gallery}</WritingTitle>
         <p className="mb-8 mt-6 text-base" style={{ color: copyColor }}>{text.galleryDescription}</p>
         <button className="w-fit border-b py-2 text-[10px] font-medium uppercase" style={{ borderColor: copyColor, color: textColor }} onClick={() => setExpanded(true)}>{text.viewGallery} ↗</button>
       </div>

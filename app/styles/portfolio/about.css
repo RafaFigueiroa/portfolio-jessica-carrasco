@@ -14,10 +14,7 @@
   text-align: right;
   position: relative;
   z-index: 2;
-  clip-path: inset(0 100% 0 0);
-  will-change: clip-path;
 }
-.about-title--visible { animation: write-title 2.1s steps(40, end) .1s both; }
 .about-paintings { position: relative; width: min(100%, 1120px); height: clamp(340px, 38vw, 480px); }
 .about-painting {
   position: absolute;
@@ -55,7 +52,6 @@
   .about-story { margin-top: 10px; padding: 8px 0 10px; font-size: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .about-title { clip-path: none; animation: none; }
   .about-story { clip-path: none !important; }
   .about-painting { transition: none; }
 }

@@ -8,6 +8,7 @@ import { aboutPaintingIds, defaultAboutPaintings } from "@/app/components/about-
 import { defaultHeroImage, heroImage as initialHeroImage } from "@/app/components/hero-image";
 import { Poem, poems } from "@/app/components/poem-data";
 import { GalleryColumns } from "@/app/components/portfolio/gallery-section";
+import { PoemsCarousel } from "@/app/components/portfolio/poems-section";
 
 const DRAFT_KEY = "jessica-portfolio-admin-draft-v2";
 const languageLabels: Record<Language, string> = { en: "English", pt: "Português", es: "Español" };
@@ -16,8 +17,8 @@ const heroImageLabels: Record<Language, { heading: string; upload: string; help:
   pt: { heading: "Imagem de fundo do Hero", upload: "Enviar substituta", help: "Imagem exibida atrás do título no topo do site público.", current: "Imagem atual: 1536 × 1024 px (3:2).", recommendation: "Recomendação para o arquivo original: cerca de 2000 × 1333 px (3:2). O Hero usa cover: telas desktop largas cortam um pouco na vertical, enquanto celulares estreitos cortam as laterais. Mantenha rostos e detalhes importantes próximos ao centro. É uma sugestão, não um tamanho obrigatório.", previewAlt: "Prévia atual do fundo do Hero", optimizing: "Otimizando imagem do Hero…", success: "Imagem do Hero atualizada neste rascunho.", limit: "É possível enviar até três imagens novas por rascunho, incluindo substituições das fotos do About.", error: "Não foi possível processar esta imagem. Escolha outra e tente novamente.", invalid: "Escolha um arquivo de imagem." },
   es: { heading: "Imagen de fondo del Hero", upload: "Subir reemplazo", help: "Imagen que aparece detrás del título en la parte superior del sitio público.", current: "Imagen actual: 1536 × 1024 px (3:2).", recommendation: "Tamaño recomendado del archivo original: unos 2000 × 1333 px (3:2). El Hero usa cover: las pantallas desktop anchas recortan un poco en vertical y los móviles estrechos recortan los lados. Mantén rostros y detalles importantes cerca del centro. Es una sugerencia, no un tamaño obligatorio.", previewAlt: "Vista previa actual del fondo del Hero", optimizing: "Optimizando imagen del Hero…", success: "Imagen del Hero actualizada en este borrador.", limit: "Puedes subir hasta tres imágenes nuevas por borrador, incluidas las sustituciones de las fotos de About.", error: "No se pudo procesar esta imagen. Elige otra e inténtalo de nuevo.", invalid: "Elige un archivo de imagen." },
 };
-const fieldLabels: Record<keyof (typeof copy)["en"], string> = {
-  languageName: "Language name", about: "About navigation", gallery: "Gallery navigation", contact: "Contact navigation", studentArtworkNav: "Student Artwork navigation", paintNightNav: "Paint Night navigation", booksNav: "Books navigation", poemsNav: "Poems navigation", visualArtist: "Artist role", intro: "Hero introduction", scroll: "Scroll prompt", galleryDescription: "Gallery description", viewGallery: "View gallery button", galleryArts: "Gallery Arts tab", galleryIllustrations: "Gallery Illustrations tab", close: "Close button", imagePrevious: "Previous image button", imageNext: "Next image button", aboutJessica: "Biography heading", paintings: "Painting images label", story: "Biography", studentTitle: "Student Artwork heading", studentDescription: "Student Artwork description", studentPlaceholder: "Empty Student Artwork placeholder", studentNote: "Student Artwork note", studentGridLabel: "Student Artwork image label", studentArtworkItemLabel: "Student Artwork item label", paintNightSectionTitle: "Paint Night section heading", paintNightSectionDescription: "Paint Night section description", paintNightSectionLink: "Paint Night section link", paintNightCaption: "Paint Night art caption", contactSectionTitle: "Contact section heading", contactSectionDescription: "Contact section description", contactSectionLink: "Contact section link", contactNameLabel: "Contact form name label", contactEmailLabel: "Contact form email label", contactSubjectLabel: "Contact form subject label", contactMessageLabel: "Contact form message label", contactSendLabel: "Contact form button", contactRecipientMissing: "Contact missing email notice", contactSendingNote: "Contact email app note", contactSocialTitle: "Social links heading", contactSocialNotConfigured: "Social not configured notice", contactEmailNotConfigured: "Contact email missing notice", contactInstagram: "Instagram label", contactFacebook: "Facebook label", contactEmailSetting: "Contact recipient email", instagramUrl: "Instagram URL", facebookUrl: "Facebook URL", footerNavigation: "Footer navigation label", copyright: "Copyright notice", waysToConnect: "Contact section label", create: "Contact heading", offerIntro: "Contact introduction", paintingsTitle: "Paintings title", paintingsBody: "Paintings description", paintingsLink: "Paintings link", paintNightTitle: "Paint Night title", paintNightBody: "Paint Night description", paintNightLink: "Paint Night link", booksTitle: "Books title", booksEmpty: "Empty books notice", booksBody: "Books description", booksLink: "Books link", poemsTitle: "Poems heading", poemsEmpty: "Empty poems notice", contactTitle: "Contact title", contactBody: "Contact description", contactLink: "Contact link", footerRole: "Footer role", backToTop: "Back to top", translate: "Language selector label",
+const fieldLabels: Partial<Record<keyof (typeof copy)["en"], string>> = {
+  languageName: "Language name", about: "About navigation", gallery: "Gallery navigation", contact: "Contact navigation", studentArtworkNav: "Student Artwork navigation", paintNightNav: "Paint Night navigation", poemsNav: "Poems navigation", visualArtist: "Artist role", intro: "Hero introduction", scroll: "Scroll prompt", galleryDescription: "Gallery description", viewGallery: "View gallery button", galleryArts: "Gallery Arts tab", galleryIllustrations: "Gallery Illustrations tab", close: "Close button", imagePrevious: "Previous image button", imageNext: "Next image button", aboutJessica: "Biography heading", paintings: "Painting images label", story: "Biography", studentTitle: "Student Artwork heading", studentDescription: "Student Artwork description", studentPlaceholder: "Empty Student Artwork placeholder", studentNote: "Student Artwork note", studentGridLabel: "Student Artwork image label", studentArtworkItemLabel: "Student Artwork item label", paintNightSectionTitle: "Paint Night section heading", paintNightSectionDescription: "Paint Night section description", paintNightSectionLink: "Paint Night section link", paintNightCaption: "Paint Night art caption", contactSectionTitle: "Contact section heading", contactSectionDescription: "Contact section description", contactSectionLink: "Contact section link", contactNameLabel: "Contact form name label", contactEmailLabel: "Contact form email label", contactSubjectLabel: "Contact form subject label", contactMessageLabel: "Contact form message label", contactSendLabel: "Contact form button", contactRecipientMissing: "Contact missing email notice", contactSocialTitle: "Social links heading", contactSocialNotConfigured: "Social not configured notice", contactEmailNotConfigured: "Contact email missing notice", contactInstagram: "Instagram label", contactFacebook: "Facebook label", contactEmailSetting: "Contact recipient email", instagramUrl: "Instagram URL", facebookUrl: "Facebook URL", footerNavigation: "Footer navigation label", copyright: "Copyright notice", waysToConnect: "Contact section label", create: "Contact heading", offerIntro: "Contact introduction", paintingsTitle: "Paintings title", paintingsBody: "Paintings description", paintingsLink: "Paintings link", paintNightTitle: "Paint Night title", paintNightBody: "Paint Night description", paintNightLink: "Paint Night link", poemsTitle: "Poems heading", poemsEmpty: "Empty poems notice", contactTitle: "Contact title", contactBody: "Contact description", contactLink: "Contact link", footerRole: "Footer role", backToTop: "Back to top", translate: "Language selector label",
 };
 const initialCopy = JSON.parse(JSON.stringify(copy)) as SiteCopy;
 const initialGallery = JSON.parse(JSON.stringify(galleryItems)) as GalleryItem[];
@@ -28,12 +29,11 @@ const galleryCategories = [
   { id: "illustrations", label: "Illustrations", kind: "illustration" },
   { id: "students", label: "Student Artworks", kind: "student" },
   { id: "paint-nights", label: "Paint Nights", kind: "paint-night" },
-  { id: "books", label: "Books", kind: "book" },
 ] as const;
 type GalleryCategory = typeof galleryCategories[number]["id"];
 
 type UploadDraft = { id: string; fileName: string; dataUrl: string };
-type Draft = { copy: SiteCopy; gallery: GalleryItem[]; poems?: Poem[]; uploads: UploadDraft[]; aboutPaintings: string[]; heroImage?: string; heroUpload?: UploadDraft | null; studentAssetsSeeded?: boolean };
+type Draft = { copy: SiteCopy; gallery: GalleryItem[]; poems?: Poem[]; uploads: UploadDraft[]; poemUploads?: UploadDraft[]; aboutPaintings: string[]; heroImage?: string; heroUpload?: UploadDraft | null; studentAssetsSeeded?: boolean };
 
 function InlineEdit({ value, onSave, multiline = false, className = "" }: { value: string; onSave: (value: string) => void; multiline?: boolean; className?: string }) {
   const [editing, setEditing] = useState(false);
@@ -90,7 +90,7 @@ async function compressImage(file: File) {
   throw new Error("This image is too large after compression. Choose a smaller image.");
 }
 
-export default function AdminHome() {
+export default function AdminHome({ localPublishMode }: { localPublishMode: boolean }) {
   const [content, setContent] = useState<SiteCopy>(initialCopy);
   const [gallery, setGallery] = useState<GalleryItem[]>(initialGallery);
   const [galleryCategory, setGalleryCategory] = useState<GalleryCategory>("about");
@@ -99,8 +99,9 @@ export default function AdminHome() {
   const [heroImage, setHeroImage] = useState(initialHeroImage);
   const [heroUpload, setHeroUpload] = useState<UploadDraft | null>(null);
   const [uploads, setUploads] = useState<UploadDraft[]>([]);
+  const [poemUploads, setPoemUploads] = useState<UploadDraft[]>([]);
   const [language, setLanguage] = useState<Language>("en");
-  const [section, setSection] = useState<"gallery" | "books" | "poems" | "text">("text");
+  const [section, setSection] = useState<"gallery" | "poems" | "text">("text");
   const [saved, setSaved] = useState(false);
   const [publishing, setPublishing] = useState(false);
   const [uploading, setUploading] = useState(false);
@@ -120,8 +121,9 @@ export default function AdminHome() {
             ? []
             : initialGallery.filter((item) => item.kind === "student" && !existingIds.has(item.id));
           setGallery([...parsed.gallery.map((item) => selectedAboutIds.includes(item.id) ? { ...item, kind: "about" as const } : item), ...seededStudentItems]);
-          setPoemList(Array.isArray(parsed.poems) ? parsed.poems : initialPoems);
+          setPoemList(Array.isArray(parsed.poems) ? parsed.poems.map(({ id, title, body, image }) => ({ id, title, body, ...(image ? { image } : {}) })) : initialPoems);
           setUploads(parsed.uploads);
+          setPoemUploads(parsed.poemUploads ?? []);
           setAboutPaintings(parsed.aboutPaintings?.length === 3 ? parsed.aboutPaintings : aboutPaintingIds);
           setHeroImage(typeof parsed.heroImage === "string" ? parsed.heroImage : initialHeroImage);
           setHeroUpload(parsed.heroUpload ?? null);
@@ -133,12 +135,13 @@ export default function AdminHome() {
     setDraftLoaded(true);
   }, []);
 
-  const keys = useMemo(() => Object.keys(fieldLabels) as (keyof typeof copy.en)[], []);
+  const keys = useMemo(() => Object.keys(initialCopy.en) as (keyof typeof copy.en)[], []);
   const uploadsById = useMemo(() => new Map(uploads.map((upload) => [upload.id, upload])), [uploads]);
+  const poemUploadsById = useMemo(() => new Map(poemUploads.map((upload) => [upload.id, upload])), [poemUploads]);
   const activeGalleryCategory = galleryCategories.find((category) => category.id === galleryCategory)!;
   const activeGalleryKind = activeGalleryCategory.kind;
   const activeGalleryItems = activeGalleryKind ? gallery.filter((item) => item.kind === activeGalleryKind) : [];
-  const draft: Draft = { copy: content, gallery, poems: poemList, uploads, aboutPaintings, heroImage, heroUpload, studentAssetsSeeded: true };
+  const draft: Draft = { copy: content, gallery, poems: poemList, uploads, poemUploads, aboutPaintings, heroImage, heroUpload, studentAssetsSeeded: true };
   const heroImageUi = heroImageLabels[language];
   const heroPreviewSrc = heroUpload?.dataUrl ?? (heroImage.startsWith("pending:") ? defaultHeroImage : heroImage || defaultHeroImage);
 
@@ -200,14 +203,30 @@ export default function AdminHome() {
     markChanged();
   }
 
-  function updateBookLink(id: string, value: string) {
-    setGallery((current) => current.map((item) => item.id === id ? { ...item, link: value } : item));
-    markChanged();
-  }
-
   function updatePoem(id: string, field: "title" | "body", value: string) {
     setPoemList((current) => current.map((poem) => poem.id === id ? { ...poem, [field]: { ...poem[field], [language]: value } } : poem));
     markChanged();
+  }
+
+  async function addPoemImage(event: ChangeEvent<HTMLInputElement>, poemId: string) {
+    const file = event.currentTarget.files?.[0]; event.currentTarget.value = ""; if (!file) return;
+    if (!file.type.startsWith("image/")) { setMessage(heroImageUi.invalid); return; }
+    const poem = poemList.find((item) => item.id === poemId);
+    const oldId = poem?.image?.startsWith("pending:") ? poem.image.slice("pending:".length) : "";
+    if (uploads.length + poemUploads.length + (heroUpload ? 1 : 0) - (oldId ? 1 : 0) >= 3) { setMessage(heroImageUi.limit); return; }
+    setUploading(true);
+    try {
+      const id = `upload-${crypto.randomUUID()}`; const dataUrl = await compressImage(file);
+      setPoemList((current) => current.map((item) => item.id === poemId ? { ...item, image: `pending:${id}` } : item));
+      setPoemUploads((current) => [...current.filter((upload) => upload.id !== oldId), { id, fileName: file.name, dataUrl }]); markChanged();
+    } catch { setMessage(heroImageUi.error); } finally { setUploading(false); }
+  }
+
+  function removePoemImage(poemId: string) {
+    const poem = poemList.find((item) => item.id === poemId);
+    const pendingId = poem?.image?.startsWith("pending:") ? poem.image.slice("pending:".length) : "";
+    setPoemList((current) => current.map((item) => item.id === poemId ? { ...item, image: undefined } : item));
+    if (pendingId) setPoemUploads((current) => current.filter((upload) => upload.id !== pendingId)); markChanged();
   }
 
   function addPoem() {
@@ -217,7 +236,10 @@ export default function AdminHome() {
   }
 
   function removePoem(id: string) {
+    const poem = poemList.find((item) => item.id === id);
+    const pendingId = poem?.image?.startsWith("pending:") ? poem.image.slice("pending:".length) : "";
     setPoemList((current) => current.filter((poem) => poem.id !== id));
+    if (pendingId) setPoemUploads((current) => current.filter((upload) => upload.id !== pendingId));
     markChanged();
   }
 
@@ -237,7 +259,7 @@ export default function AdminHome() {
     const files = Array.from(event.target.files ?? []);
     event.target.value = "";
     if (!files.length) return;
-    if (uploads.length + (heroUpload ? 1 : 0) + files.length > 3) {
+    if (uploads.length + poemUploads.length + (heroUpload ? 1 : 0) + files.length > 3) {
       setMessage(heroImageUi.limit);
       return;
     }
@@ -275,7 +297,7 @@ export default function AdminHome() {
       setMessage(heroImageUi.invalid);
       return;
     }
-    if (uploads.length + 1 > 3) {
+    if (uploads.length + poemUploads.length + 1 > 3) {
       setMessage(heroImageUi.limit);
       return;
     }
@@ -312,6 +334,7 @@ export default function AdminHome() {
       const publishPayload = {
         ...draft,
         uploads: uploads.map(({ id, fileName, dataUrl }) => ({ id, fileName, base64: dataUrlToBase64(dataUrl) })),
+        poemUploads: poemUploads.map(({ id, fileName, dataUrl }) => ({ id, fileName, base64: dataUrlToBase64(dataUrl) })),
         heroUpload: heroUpload ? { id: heroUpload.id, fileName: heroUpload.fileName, base64: dataUrlToBase64(heroUpload.dataUrl) } : null,
       };
       const response = await fetch("/api/admin/publish", {
@@ -319,7 +342,7 @@ export default function AdminHome() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(publishPayload),
       });
-      const result = await response.json() as { error?: string; commitUrl?: string };
+      const result = await response.json() as { error?: string; commitUrl?: string; mode?: "local" | "github" };
       if (!response.ok) {
         setMessage(result.error ?? "Could not publish. Check the server configuration and try again.");
         return;
@@ -327,8 +350,12 @@ export default function AdminHome() {
       localStorage.removeItem(DRAFT_KEY);
       setHeroImage(publishHeroPath);
       setHeroUpload(null);
+      setPoemUploads([]);
+      setPoemList((current) => current.map((poem) => poem.image?.startsWith("pending:") ? { ...poem, image: `/assets/poems/${poem.image.slice("pending:upload-".length)}.webp` } : poem));
       setSaved(false);
-      setMessage(result.commitUrl ? `Published. Commit: ${result.commitUrl}` : "Published to GitHub. Vercel will deploy the new commit.");
+      setMessage(result.mode === "local"
+        ? "Saved locally to this checkout. Next.js will refresh the site; open the public page to review the changes."
+        : result.commitUrl ? `Published. Commit: ${result.commitUrl}` : "Published to GitHub. Vercel will deploy the new commit.");
     } catch {
       setMessage("Could not reach the server. Your draft is still saved in this browser.");
     } finally {
@@ -347,13 +374,12 @@ export default function AdminHome() {
         <div className="mt-7 flex flex-wrap items-center justify-between gap-4">
           <div className="flex gap-2" role="tablist" aria-label="Admin section">
             <button role="tab" aria-selected={section === "gallery"} className={`rounded-full px-4 py-2 text-xs font-semibold ${section === "gallery" ? "bg-[#55052d] text-white" : "bg-white text-[#55052d]"} focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#55052d]`} onClick={() => setSection("gallery")}>Gallery · {gallery.length}</button>
-            <button role="tab" aria-selected={section === "books"} className={`rounded-full px-4 py-2 text-xs font-semibold ${section === "books" ? "bg-[#55052d] text-white" : "bg-white text-[#55052d]"} focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#55052d]`} onClick={() => setSection("books")}>Books · {gallery.filter((item) => item.kind === "book").length}</button>
             <button role="tab" aria-selected={section === "poems"} className={`rounded-full px-4 py-2 text-xs font-semibold ${section === "poems" ? "bg-[#55052d] text-white" : "bg-white text-[#55052d]"} focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#55052d]`} onClick={() => setSection("poems")}>Poems · {poemList.length}</button>
             <button role="tab" aria-selected={section === "text"} className={`rounded-full px-4 py-2 text-xs font-semibold ${section === "text" ? "bg-[#55052d] text-white" : "bg-white text-[#55052d]"} focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#55052d]`} onClick={() => setSection("text")}>Site text</button>
           </div>
           <div className="flex gap-3">
             <button className="rounded-full border border-[#55052d35] px-4 py-2 text-xs font-semibold uppercase tracking-wide hover:bg-white disabled:opacity-50" onClick={saveDraft} disabled={!draftLoaded || uploading}>Save draft</button>
-            <button className="rounded-full bg-[#55052d] px-5 py-2 text-xs font-semibold uppercase tracking-wide text-white hover:bg-[#711047] hover:text-white active:bg-[#711047] active:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#55052d] disabled:cursor-wait disabled:bg-[#55052d] disabled:text-white/80 disabled:opacity-100" onClick={publish} disabled={publishing || uploading}>{publishing ? "Publishing…" : "Publish to GitHub"}</button>
+            <button className="rounded-full bg-[#55052d] px-5 py-2 text-xs font-semibold uppercase tracking-wide text-white hover:bg-[#711047] hover:text-white active:bg-[#711047] active:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#55052d] disabled:cursor-wait disabled:bg-[#55052d] disabled:text-white/80 disabled:opacity-100" onClick={publish} disabled={publishing || uploading}>{publishing ? (localPublishMode ? "Saving locally…" : "Publishing…") : (localPublishMode ? "Save & publish locally" : "Publish to GitHub")}</button>
           </div>
         </div>
 
@@ -424,41 +450,19 @@ export default function AdminHome() {
             </div>}
           </>}
           </div>
-        </section> : section === "books" ? <section className="mt-7 space-y-5">
-          <div className="rounded-2xl border border-[#55052d18] bg-white p-5">
-            <h2 className="text-lg font-medium text-[#55052d]">Books</h2>
-            <p className="mt-1 text-xs text-[#716175]">Use real book covers and enter the title and description in each language. Links are optional.</p>
-          </div>
-          <label className="flex cursor-pointer items-center justify-center rounded-2xl border-2 border-dashed border-[#bba7c5] bg-white px-5 py-7 text-center transition hover:border-[#55052d]">
-            <span><strong className="block text-sm">{uploading ? "Optimizing images…" : "Add book covers"}</strong><span className="mt-1 block text-xs text-[#716175]">New covers use the existing image upload and three-image draft limit.</span></span>
-            <input className="sr-only" type="file" accept="image/*" multiple onChange={(event) => addImages(event, undefined, "book")} disabled={uploading} />
-          </label>
-          {gallery.filter((item) => item.kind === "book").length ? <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {gallery.filter((item) => item.kind === "book").map((book, index, books) => {
-              const upload = uploadsById.get(book.id);
-              return <article key={book.id} className="overflow-hidden rounded-2xl border border-[#55052d14] bg-white shadow-sm">
-                <div className="relative aspect-[.76] bg-[#f0eaf3]"><Image src={upload?.dataUrl ?? book.src} alt={book.title[language]} fill unoptimized className="object-cover" /></div>
-                <div className="grid gap-3 p-4">
-                  <label className="block text-xs font-semibold text-[#634a69]">Title · {languageLabels[language]}<input className="mt-2 w-full rounded-lg border border-[#d8ccdf] px-3 py-2.5 text-sm outline-none focus:border-[#55052d]" value={book.title[language]} onChange={(event) => updateTitle(book.id, event.target.value)} maxLength={160} /></label>
-                  <label className="block text-xs font-semibold text-[#634a69]">Description · {languageLabels[language]}<textarea className="mt-2 w-full rounded-lg border border-[#d8ccdf] px-3 py-2.5 text-sm outline-none focus:border-[#55052d]" value={book.description?.[language] ?? ""} onChange={(event) => updateDescription(book.id, event.target.value)} maxLength={5000} rows={4} /></label>
-                  <label className="block text-xs font-semibold text-[#634a69]">Optional link<input type="url" className="mt-2 w-full rounded-lg border border-[#d8ccdf] px-3 py-2.5 text-sm font-normal outline-none focus:border-[#55052d]" value={book.link ?? ""} onChange={(event) => updateBookLink(book.id, event.target.value)} placeholder="https://…" maxLength={2000} /></label>
-                  <div className="flex flex-wrap gap-2"><button type="button" className="rounded-full border border-[#d8ccdf] px-3 py-1.5 text-[10px] font-semibold text-[#634a69] disabled:opacity-40" onClick={() => moveImage(book.id, -1, "book")} disabled={index === 0} aria-label={`Move ${book.title[language] || "book"} earlier`}>Move up ↑</button><button type="button" className="rounded-full border border-[#d8ccdf] px-3 py-1.5 text-[10px] font-semibold text-[#634a69] disabled:opacity-40" onClick={() => moveImage(book.id, 1, "book")} disabled={index === books.length - 1} aria-label={`Move ${book.title[language] || "book"} later`}>Move down ↓</button><button type="button" className="rounded-full border border-red-200 px-3 py-1.5 text-[10px] font-semibold uppercase text-red-700 hover:bg-red-50" onClick={() => removeImage(book.id)}>Remove book</button></div>
-                </div>
-              </article>;
-            })}
-          </div> : <p className="rounded-2xl bg-white p-8 text-center text-sm text-[#716175]">No book covers have been added.</p>}
         </section> : section === "poems" ? <section className="mt-7 space-y-5">
           <div className="rounded-2xl border border-[#55052d18] bg-white p-5">
             <h2 className="text-lg font-medium text-[#55052d]">Poems</h2>
-            <p className="mt-1 text-xs text-[#716175]">No poem text was found in the project. Add only Jessica’s approved poem text, translated for each language.</p>
+            <p className="mt-1 text-xs text-[#716175]">Two legacy Facebook links are retained only in old browser drafts and are ignored. Complete each poem with Jessica’s exact text and a supplied image to show it publicly.</p>
             <button type="button" onClick={addPoem} className="mt-4 rounded-full bg-[#55052d] px-4 py-2 text-xs font-semibold text-white hover:bg-[#711047]">Add poem</button>
           </div>
           {poemList.length ? <div className="grid gap-4">
-            {poemList.map((poem, index) => <article key={poem.id} className="grid gap-4 rounded-2xl border border-[#55052d14] bg-white p-5">
+            {poemList.map((poem, index) => { const poemImage = poemUploadsById.get(poem.image?.slice("pending:".length) ?? "")?.dataUrl ?? (poem.image?.startsWith("/") ? poem.image : ""); return <article key={poem.id} className="grid gap-4 rounded-2xl border border-[#55052d14] bg-white p-5">
               <div className="flex flex-wrap items-center justify-between gap-3"><h3 className="font-medium text-[#55052d]">Poem {index + 1} · {languageLabels[language]}</h3><div className="flex gap-2"><button type="button" className="rounded-full border border-[#d8ccdf] px-3 py-1.5 text-[10px] font-semibold disabled:opacity-40" onClick={() => movePoem(poem.id, -1)} disabled={index === 0} aria-label={`Move poem ${index + 1} earlier`}>Move up ↑</button><button type="button" className="rounded-full border border-[#d8ccdf] px-3 py-1.5 text-[10px] font-semibold disabled:opacity-40" onClick={() => movePoem(poem.id, 1)} disabled={index === poemList.length - 1} aria-label={`Move poem ${index + 1} later`}>Move down ↓</button><button type="button" className="rounded-full border border-red-200 px-3 py-1.5 text-[10px] font-semibold text-red-700" onClick={() => removePoem(poem.id)}>Remove</button></div></div>
               <label className="grid gap-2 text-xs font-semibold text-[#634a69]">Title · {languageLabels[language]}<input className="rounded-lg border border-[#d8ccdf] px-3 py-2.5 text-sm font-normal outline-none focus:border-[#55052d]" value={poem.title[language]} onChange={(event) => updatePoem(poem.id, "title", event.target.value)} maxLength={200} /></label>
               <label className="grid gap-2 text-xs font-semibold text-[#634a69]">Poem text · {languageLabels[language]}<textarea className="min-h-48 resize-y rounded-lg border border-[#d8ccdf] px-3 py-2.5 text-sm font-normal leading-7 outline-none focus:border-[#55052d]" value={poem.body[language]} onChange={(event) => updatePoem(poem.id, "body", event.target.value)} maxLength={20000} rows={8} /></label>
-            </article>)}
+              <div className="grid gap-3 sm:grid-cols-[180px_1fr] sm:items-center"><div className="relative aspect-square w-full max-w-[180px] overflow-hidden rounded-xl bg-[#f5f0f6]">{poemImage && <Image src={poemImage} alt={content[language].poemImageAlt} fill unoptimized className="object-cover"/>}</div><div><label className="inline-flex cursor-pointer rounded-full border border-[#55052d55] px-4 py-2 text-xs font-semibold text-[#55052d]">{content[language].poemImageUpload}<input className="sr-only" type="file" accept="image/*" onChange={(event)=>addPoemImage(event,poem.id)} disabled={uploading}/></label><p className="mt-2 text-xs text-[#716175]">{content[language].poemImageHelp}</p>{poem.image && <button type="button" className="mt-2 text-xs text-red-700 underline" onClick={()=>removePoemImage(poem.id)}>{content[language].poemImageRemove}</button>}</div></div>
+            </article>; })}
           </div> : <p className="rounded-2xl bg-white p-8 text-center text-sm text-[#716175]">No poems have been added yet.</p>}
         </section> : <section className="mt-7 space-y-6">
           <section className="overflow-hidden rounded-3xl bg-white shadow-sm">
@@ -468,7 +472,6 @@ export default function AdminHome() {
               <InlineEdit value={content[language].gallery} onSave={(v)=>updateField("gallery",v)} />
               <InlineEdit value={content[language].studentArtworkNav} onSave={(v)=>updateField("studentArtworkNav",v)} />
               <InlineEdit value={content[language].paintNightNav} onSave={(v)=>updateField("paintNightNav",v)} />
-              <InlineEdit value={content[language].booksNav} onSave={(v)=>updateField("booksNav",v)} />
               <InlineEdit value={content[language].poemsNav} onSave={(v)=>updateField("poemsNav",v)} />
               <InlineEdit value={content[language].contact} onSave={(v)=>updateField("contact",v)} />
             </div>
@@ -528,15 +531,9 @@ export default function AdminHome() {
                 <p className="mt-3 text-xs text-[#716175]">Art caption: <InlineEdit value={content[language].paintNightCaption} onSave={(v)=>updateField("paintNightCaption",v)} /></p>
               </section>
 
-              <section aria-labelledby="admin-books-preview-heading" className="border-b border-[#d8ccdf] pb-10">
-                <h2 id="admin-books-preview-heading" className="text-4xl text-[#55052d]"><InlineEdit value={content[language].booksTitle} onSave={(v)=>updateField("booksTitle",v)} /></h2>
-                <p className="mt-3 text-sm text-[#584564]"><InlineEdit value={content[language].booksBody} onSave={(v)=>updateField("booksBody",v)} multiline /></p>
-                {gallery.filter((item) => item.kind === "book").length ? <div className="mt-5 grid gap-4 sm:grid-cols-3">{gallery.filter((item) => item.kind === "book").map((book) => <article key={book.id} className="overflow-hidden rounded-xl border border-[#55052d18] bg-white"><div className="relative aspect-[.76] bg-[#f0eaf3]"><Image src={uploadsById.get(book.id)?.dataUrl ?? book.src} alt={book.title[language]} fill unoptimized className="object-cover" /></div><div className="p-3"><p className="font-medium">{book.title[language]}</p>{book.description?.[language] && <p className="mt-2 text-xs text-[#625462]">{book.description[language]}</p>}</div></article>)}</div> : <p className="mt-4 rounded-xl bg-[#f5f0f6] p-5 text-sm text-[#625462]"><InlineEdit value={content[language].booksEmpty} onSave={(v)=>updateField("booksEmpty",v)} /></p>}
-              </section>
-
               <section aria-labelledby="admin-poems-preview-heading" className="border-b border-[#d8ccdf] pb-10">
                 <h2 id="admin-poems-preview-heading" className="text-4xl text-[#55052d]"><InlineEdit value={content[language].poemsTitle} onSave={(v)=>updateField("poemsTitle",v)} /></h2>
-                {poemList.filter((poem) => poem.title[language].trim() || poem.body[language].trim()).length ? <div className="mt-5 grid gap-4">{poemList.filter((poem) => poem.title[language].trim() || poem.body[language].trim()).map((poem) => <article key={poem.id} className="rounded-xl border border-[#55052d18] bg-white p-5">{poem.title[language].trim() && <h3 className="font-medium text-[#55052d]">{poem.title[language]}</h3>}{poem.body[language].trim() && <p className="mt-2 whitespace-pre-line text-sm leading-7 text-[#514354]">{poem.body[language]}</p>}</article>)}</div> : <p className="mt-4 rounded-xl bg-[#f5f0f6] p-5 text-sm text-[#625462]"><InlineEdit value={content[language].poemsEmpty} onSave={(v)=>updateField("poemsEmpty",v)} /></p>}
+                <PoemsCarousel items={poemList} language={language} autoAdvance={false} imageSource={(poem) => poemUploadsById.get(poem.image?.slice("pending:".length) ?? "")?.dataUrl ?? (poem.image?.startsWith("/") ? poem.image : undefined)} emptyText={<span className="inline-block rounded-xl bg-[#f5f0f6] p-5"><InlineEdit value={content[language].poemsEmpty} onSave={(v)=>updateField("poemsEmpty",v)} /></span>} />
               </section>
 
               <section aria-labelledby="admin-contact-heading">
@@ -555,7 +552,7 @@ export default function AdminHome() {
           </section>
         </section>}
 
-        <p className="mt-6 text-xs text-[#716175]">Drafts are stored in this browser. Publishing commits the approved text, image titles, and compressed images to GitHub and triggers a Vercel deployment.</p>
+        <p className="mt-6 text-xs text-[#716175]">Drafts are stored in this browser. {localPublishMode ? "Local publishing writes approved content and images into this checkout. The development server refreshes the public site; no GitHub publication is made." : "Publishing commits the approved text, image titles, and compressed images to GitHub and triggers a Vercel deployment."}</p>
       </div>
     </main>
   );

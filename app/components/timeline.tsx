@@ -6,6 +6,7 @@ import { copy, Language } from "./copy";
 import { aboutPaintingIds, defaultAboutPaintings } from "./about-paintings";
 import { galleryItems } from "./gallery-data";
 import ImageViewer from "./portfolio/image-viewer";
+import WritingTitle from "./portfolio/writing-title";
 
 export default function Timeline({ revealProgress, textColor, language }: { revealProgress: number; textColor: string; language: Language }) {
   const text = copy[language];
@@ -26,7 +27,7 @@ export default function Timeline({ revealProgress, textColor, language }: { reve
 
   return (
     <div className="about-composition">
-      <h2 className={`about-title${revealProgress > .02 ? " about-title--visible" : ""}`} style={{ color: textColor }}>{text.aboutJessica}</h2>
+      <WritingTitle active={revealProgress > .02} className="about-title" style={{ color: textColor }}>{text.aboutJessica}</WritingTitle>
       <div className="about-paintings" aria-label={text.paintings}>
         {paintings.map((painting, index) => (
           <figure className={`about-painting about-painting--${index + 1}`} key={painting.src}>

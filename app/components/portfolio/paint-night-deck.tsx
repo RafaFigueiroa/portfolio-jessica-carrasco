@@ -12,8 +12,6 @@ const DRAG_THRESHOLD = 90;
 const CLICK_THRESHOLD = 8;
 
 type DragStart = { pointerId: number; x: number; y: number; moved: boolean };
-type MoveDirection = "next" | "previous";
-
 export default function PaintNightDeck({ language }: { language: Language }) {
   const text = copy[language];
   const [frontIndex, setFrontIndex] = useState(0);
@@ -24,37 +22,30 @@ export default function PaintNightDeck({ language }: { language: Language }) {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const [reducedMotion, setReducedMotion] = useState(true);
   const [swipeDirection, setSwipeDirection] = useState<"left" | "right" | null>(null);
-  const [enterFromLeft, setEnterFromLeft] = useState(false);
   const dragStart = useRef<DragStart | null>(null);
   const suppressClick = useRef(false);
-  const pendingDirection = useRef<MoveDirection | null>(null);
+  const pendingDirection = useRef(false);
   const swipeTimer = useRef<number | null>(null);
 
   const finishMove = useCallback(() => {
-    const direction = pendingDirection.current;
-    if (!direction) return;
+    if (!pendingDirection.current) return;
     if (swipeTimer.current !== null) window.clearTimeout(swipeTimer.current);
     swipeTimer.current = null;
-    pendingDirection.current = null;
-    setFrontIndex((current) => (current + (direction === "next" ? 1 : -1) + images.length) % images.length);
+    pendingDirection.current = false;
+    setFrontIndex((current) => (current + 1) % images.length);
     setSwipeDirection(null);
-    setEnterFromLeft(direction === "previous" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   }, []);
 
-  const move = useCallback((direction: MoveDirection) => {
+  const advance = useCallback(() => {
     if (images.length < 2 || selectedIndex !== null || pendingDirection.current) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setFrontIndex((current) => (current + (direction === "next" ? 1 : -1) + images.length) % images.length);
-      setEnterFromLeft(false);
+      setFrontIndex((current) => (current + 1) % images.length);
       return;
     }
-    pendingDirection.current = direction;
-    setSwipeDirection(direction === "next" ? "left" : "right");
+    pendingDirection.current = true;
+    setSwipeDirection("left");
     swipeTimer.current = window.setTimeout(finishMove, 700);
   }, [finishMove, selectedIndex]);
-
-  const advance = useCallback(() => move("next"), [move]);
-  const retreat = useCallback(() => move("previous"), [move]);
 
   useEffect(() => () => {
     if (swipeTimer.current !== null) window.clearTimeout(swipeTimer.current);
@@ -99,8 +90,7 @@ export default function PaintNightDeck({ language }: { language: Language }) {
       suppressClick.current = start.moved;
     } else if (Math.abs(dx) >= DRAG_THRESHOLD && Math.abs(dx) > Math.abs(dy)) {
       suppressClick.current = true;
-      if (dx < 0) advance();
-      else retreat();
+      advance();
     } else if (start.moved) {
       suppressClick.current = true;
     }
@@ -139,11 +129,10 @@ export default function PaintNightDeck({ language }: { language: Language }) {
           const isFront = position === 0;
           const dragStyle = isFront && dragOffset ? { "--drag-x": `${dragOffset}px`, "--drag-angle": `${dragOffset / 24}deg` } as React.CSSProperties : undefined;
             const directionClass = isFront && swipeDirection ? ` paint-night-deck__card--exit-${swipeDirection}` : "";
-            const enteringClass = isFront && enterFromLeft ? " paint-night-deck__card--enter-left" : "";
           return <button
             type="button"
             key={item.id}
-              className={`paint-night-deck__card paint-night-deck__card--${position}${directionClass}${enteringClass}`}
+              className={`paint-night-deck__card paint-night-deck__card--${position}${directionClass}`}
             style={dragStyle}
             aria-label={`${text.paintNightSectionTitle}: ${text.viewGallery}`}
               tabIndex={isFront && !swipeDirection ? 0 : -1}
@@ -155,7 +144,6 @@ export default function PaintNightDeck({ language }: { language: Language }) {
             onLostPointerCapture={isFront ? (event) => finishPointer(event, true) : undefined}
               onClick={() => onClick(index)}
               onTransitionEnd={isFront && swipeDirection ? (event) => { if (event.propertyName === "transform") finishMove(); } : undefined}
-              onAnimationEnd={isFront && enterFromLeft ? () => setEnterFromLeft(false) : undefined}
               onKeyDown={isFront && !swipeDirection ? (event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); setSelectedIndex(index); } } : undefined}
           >
             <Image src={item.src} alt="" fill unoptimized sizes="(max-width: 760px) 75vw, 38vw" draggable={false} className="pointer-events-none select-none object-cover" />

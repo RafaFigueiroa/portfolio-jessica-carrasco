@@ -1,7 +1,20 @@
 .student-gallery { background: #f5f0f6; }
-.student-gallery__rail { display: flex; gap: 14px; overflow-x: auto; overscroll-behavior-inline: contain; padding: 4px 2px 16px; scroll-snap-type: x mandatory; scrollbar-color: #9d7f96 transparent; }
-.student-gallery__rail:focus-visible { outline: 2px solid #55052d; outline-offset: 4px; }
-.student-gallery__card { flex: 0 0 calc((100% - 42px) / 4); aspect-ratio: .82; scroll-snap-align: start; position: relative; overflow: hidden; border: 1px solid #d5c9d8; border-radius: 8px; background: #fff; box-shadow: 0 14px 40px #301b3012; }
+.student-gallery__marquee { --student-gap: 14px; }
+.student-gallery__controls { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 12px; }
+.student-gallery__control { display: grid; width: 44px; height: 44px; place-items: center; border: 1px solid #55052d40; border-radius: 50%; background: #fff9; color: #55052d; cursor: pointer; transition: background-color .2s ease, color .2s ease; }
+.student-gallery__control:hover { background: #55052d; color: white; }
+.student-gallery__control:focus-visible { outline: 3px solid #55052d; outline-offset: 3px; }
+.student-gallery__control svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.student-gallery__viewport { overflow: hidden; padding: 4px 2px 16px; }
+.student-gallery__viewport:focus-visible { outline: 2px solid #55052d; outline-offset: 4px; }
+.student-gallery__track { display: flex; width: max-content; will-change: transform; animation: student-artwork-loop var(--student-marquee-duration, 90s) linear infinite; }
+.student-gallery__set { display: flex; flex: 0 0 auto; gap: var(--student-gap); padding-right: var(--student-gap); }
+.student-gallery__marquee[data-paused="true"] .student-gallery__track,
+.student-gallery__marquee:hover .student-gallery__track,
+.student-gallery__marquee:focus-within .student-gallery__track { animation-play-state: paused; }
+.student-gallery__marquee[data-viewer-open="true"] .student-gallery__track { animation-play-state: paused; }
+.student-gallery__card { position: relative; flex: 0 0 var(--student-card-size, 260px); aspect-ratio: .82; overflow: hidden; border: 1px solid #d5c9d8; border-radius: 8px; background: #fff; box-shadow: 0 14px 40px #301b3012; }
+.student-gallery__card[role="listitem"] { list-style: none; }
 .student-gallery__image-button { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: hidden; border: 0; background: #fff; padding: 0; cursor: zoom-in; }
 .student-gallery__image-button:focus-visible { outline: 3px solid #55052d; outline-offset: -4px; }
 .student-gallery__caption { position: absolute; inset: auto 0 0; padding: 18px clamp(16px, 3vw, 28px); color: #fff; background: linear-gradient(transparent, #241123d9); pointer-events: none; }
@@ -16,5 +29,15 @@
 @media (max-width: 760px) {
   .student-gallery__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
   .student-gallery__slot { aspect-ratio: .94; }
-  .student-gallery__card { flex-basis: calc((100% - 9px) / 2); aspect-ratio: .94; }
+  .student-gallery__marquee { --student-gap: 9px; }
+  .student-gallery__card { aspect-ratio: .94; }
+}
+@keyframes student-artwork-loop { to { transform: translate3d(-50%, 0, 0); } }
+@media (prefers-reduced-motion: reduce) {
+  .student-gallery__viewport { overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x mandatory; scrollbar-color: #9d7f96 transparent; }
+  .student-gallery__track { width: auto; animation: none; transform: none !important; will-change: auto; }
+  .student-gallery__set { scroll-snap-type: x mandatory; }
+  .student-gallery__set--duplicate { display: none; }
+  .student-gallery__card { scroll-snap-align: start; }
+  .student-gallery__control { transition: none; }
 }

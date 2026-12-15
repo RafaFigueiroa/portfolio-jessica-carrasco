@@ -12,8 +12,8 @@ export default function PortfolioNavbar({ language, setLanguage, visible, onLigh
   const headerRef = useRef<HTMLElement>(null);
   const languageFrameRef = useRef<number | null>(null);
   const text = copy[language];
-  const linkLabels = [text.about, text.gallery, text.studentArtworkNav, text.paintNightNav, text.booksNav, text.poemsNav, text.contact];
-  const links = ["about", "gallery", "student-artwork", "paint-night", "books", "poems", "contact"];
+  const linkLabels = [text.about, text.gallery, text.studentArtworkNav, text.paintNightNav, text.poemsNav, text.contact];
+  const links = ["about", "gallery", "student-artwork", "paint-night", "poems", "contact"];
   const shouldShow = visible || menuOpen;
   const flowerFilter = onLightBackground
     ? "brightness(0) saturate(100%) invert(10%) sepia(65%) saturate(3342%) hue-rotate(306deg) brightness(75%) contrast(112%)"

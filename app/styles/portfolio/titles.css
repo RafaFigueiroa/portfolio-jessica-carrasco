@@ -1,0 +1,4 @@
+.writing-title__trigger { width: 100%; }
+.writing-title { clip-path: inset(0 100% 0 0); will-change: clip-path; }
+.writing-title--visible { animation: write-title 2.1s steps(40, end) .1s both; }
+@media (prefers-reduced-motion: reduce) { .writing-title { clip-path: none; animation: none; will-change: auto; } }

@@ -21,7 +21,6 @@ export default function PortfolioFooter({ language }: { language: Language }) {
     { label: text.gallery, href: "#gallery" },
     { label: text.studentArtworkNav, href: "#student-artwork" },
     { label: text.paintNightNav, href: "#paint-night" },
-    { label: text.booksNav, href: "#books" },
     { label: text.poemsNav, href: "#poems" },
     { label: text.contact, href: "#contact" },
   ];
