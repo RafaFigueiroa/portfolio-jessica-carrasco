@@ -135,8 +135,8 @@ export default function StudentArtworkSection({ language }: { language: Language
   return <section id="student-artwork" className="student-gallery scroll-mt-20 px-[clamp(24px,6vw,100px)] py-[clamp(76px,10vw,132px)]">
     <div className="mx-auto max-w-[1360px]">
       <div className="mb-12 flex items-end justify-between gap-8 max-sm:flex-col max-sm:items-start">
-        <WritingTitle className="text-[clamp(42px,6vw,82px)] font-normal leading-none tracking-[-.055em] text-[#3a2038]">{text.studentTitle}</WritingTitle>
-        <p className="max-w-sm text-sm leading-[1.8] text-[#625462]">{text.studentDescription}</p>
+        <WritingTitle className="text-[clamp(42px,6vw,82px)] font-normal leading-none tracking-[-.055em]" style={{ color: "var(--gallery-ink, #3a2038)" }}>{text.studentTitle}</WritingTitle>
+        <p className="max-w-sm text-sm leading-[1.8]" style={{ color: "var(--gallery-copy, #625462)" }}>{text.studentDescription}</p>
       </div>
       {artworks.length ? <div className="student-gallery__marquee" data-paused={paused} data-viewer-open={selectedIndex !== null} onPointerEnter={(event) => { if (event.pointerType === "mouse") setPointerInside(true); }} onPointerLeave={(event) => { if (event.pointerType === "mouse") setPointerInside(false); }} onFocusCapture={() => setFocusInside(true)} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocusInside(false); }}>
         <div className="student-gallery__controls" aria-label={text.studentGridLabel}>
@@ -158,7 +158,7 @@ export default function StudentArtworkSection({ language }: { language: Language
         <div className="student-gallery__grid" aria-label={text.studentGridLabel}>
           {[ ["01", "#d8c8e2", "#8e719f"], ["02", "#ead0c6", "#bb887b"], ["03", "#d4dfd0", "#82977d"], ["04", "#e8dfb9", "#b4a45d"] ].map(([number, wash, ink]) => <div className="student-gallery__slot" key={number} style={{ "--slot-wash": wash, "--slot-ink": ink } as CSSProperties}><span>{number}</span><div className="student-gallery__mark" aria-hidden="true">✳</div><p>{text.studentPlaceholder}</p></div>)}
         </div>
-        <p className="mt-5 text-[10px] tracking-[.04em] text-[#756b76]">{text.studentNote}</p>
+        <p className="mt-5 text-[10px] tracking-[.04em]" style={{ color: "var(--gallery-copy, #756b76)" }}>{text.studentNote}</p>
       </>}
     </div>
     {selected && <ImageViewer src={selected.src} alt={selected.title[language]} title={selected.title[language] || undefined} description={selected.description?.[language]} closeLabel={text.close} previousLabel={text.imagePrevious} nextLabel={text.imageNext} hasMultipleImages={artworks.length > 1} onClose={closeViewer} onPrevious={previous} onNext={next} />}

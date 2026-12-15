@@ -1,4 +1,4 @@
-.student-gallery { background: #f5f0f6; }
+.student-gallery { background: transparent; }
 .student-gallery__marquee { --student-gap: 14px; }
 .student-gallery__controls { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 12px; }
 .student-gallery__control { display: grid; width: 44px; height: 44px; place-items: center; border: 1px solid #55052d40; border-radius: 50%; background: #fff9; color: #55052d; cursor: pointer; transition: background-color .2s ease, color .2s ease; }

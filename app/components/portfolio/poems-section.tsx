@@ -1,5 +1,6 @@
 "use client";
 
+import SectionCurve from "./section-curve";
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -87,7 +88,8 @@ export function PoemsCarousel({ language, items = publishedPoems, emptyText, ima
 
 export default function PoemsSection({ language }: { language: Language }) {
   const text = copy[language];
-  return <section id="poems" className="poems-section scroll-mt-20 px-[clamp(24px,6vw,100px)] py-[clamp(76px,10vw,132px)]">
+  return <section id="poems" className="poems-section relative scroll-mt-20 px-[clamp(24px,6vw,100px)] py-[clamp(76px,10vw,132px)]">
+    <SectionCurve edge="top" fill="#55052d" />
     <div className="poems-section__inner mx-auto max-w-[1360px]">
       <WritingTitle className="text-[clamp(48px,7vw,94px)] font-normal leading-[.96] tracking-[-.055em]">{text.poemsTitle}</WritingTitle>
       <div className="mt-10"><PoemsCarousel language={language} /></div>

@@ -31,9 +31,9 @@ Generate the session secret with `openssl rand -base64 32`. Do not commit `.env.
 
 The admin can edit site text and gallery titles in English, Portuguese, and Spanish; add or remove images; save a browser-local draft; and publish approved changes to GitHub. New images are converted to WebP, resized to 2,000 px, and compressed to at most about 850 KB. Up to three new images can be included in one publish. The image files and gallery metadata are committed together so each deploy receives a consistent gallery. Create a fine-grained personal access token restricted to this repository with **Contents: Read and write** permission. Keep the token server-side in `.env.local` and as a Vercel environment variable. A successful commit to `main` triggers the Vercel deployment. Translation generation is not yet connected to a provider.
 
-### Contact form email delivery
+### Contact details
 
-The public contact form sends through Resend from the server. Configure `RESEND_API_KEY` and `CONTACT_FROM_EMAIL` in `.env.local` for local use and in the Vercel project environment for each deployed environment. In the admin Contact settings, set Jessica's real recipient email; no recipient is hardcoded by the server. Verify a sending domain in Resend first, then use a sender address at that verified domain for `CONTACT_FROM_EMAIL`. Redeploy after changing Vercel environment variables. The visitor's address is sent as Reply-To. Without all three settings, the form reports that email delivery is unavailable and does not claim a message was sent. The current rate limit is process-local (five submissions per IP in 15 minutes); multiple server instances do not share that counter.
+The public contact section and footer show Instagram, Facebook, and phone. Edit the shared social URLs and phone number in the admin Contact settings. The phone is blank by default; blank details show a localized notice without a link.
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 

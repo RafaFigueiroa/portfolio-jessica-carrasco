@@ -65,9 +65,11 @@ export default function Portfolio() {
     <main>
       <HeroSection sectionRef={heroRef} progress={progress} language={language} />
       <AboutSection sectionRef={aboutRef} backgroundColor={transitionBackground} textColor={aboutInk} language={language} revealProgress={aboutReveal} />
-      <GallerySection sectionRef={galleryRef} backgroundColor={transitionBackground} textColor={aboutInk} copyColor={galleryCopyColor} language={language} />
-      <StudentArtworkSection language={language} />
-      <PaintNightSection language={language} />
+      <div style={{ backgroundColor: transitionBackground, "--gallery-ink": aboutInk, "--gallery-copy": galleryCopyColor } as CSSProperties}>
+        <GallerySection sectionRef={galleryRef} backgroundColor={transitionBackground} textColor={aboutInk} copyColor={galleryCopyColor} language={language} />
+        <StudentArtworkSection language={language} />
+        <PaintNightSection language={language} />
+      </div>
       <PoemsSection language={language} />
       <ContactSection language={language} />
     </main>

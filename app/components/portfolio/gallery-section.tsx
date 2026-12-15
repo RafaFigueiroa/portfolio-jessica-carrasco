@@ -5,7 +5,6 @@ import { CSSProperties, Ref, memo, useCallback, useEffect, useState } from "reac
 import { copy, Language } from "../copy";
 import { galleryItems, GalleryItem } from "../gallery-data";
 import ImageViewer from "./image-viewer";
-import SectionCurve from "./section-curve";
 import WritingTitle from "./writing-title";
 
 function RollingColumn({ items, language, reverse = false, delay = "0s", onSelect, srcForItem = (item) => item.src }: { items: GalleryItem[]; language: Language; reverse?: boolean; delay?: string; onSelect?: (item: GalleryItem) => void; srcForItem?: (item: GalleryItem) => string }) {
@@ -57,7 +56,6 @@ function GallerySection({ backgroundColor, textColor, copyColor, language, secti
   }, [expanded]);
 
   return <section id="gallery" ref={sectionRef} className="relative isolate scroll-mt-20 overflow-hidden px-[clamp(24px,6vw,100px)] py-[88px]" style={{ backgroundColor }}>
-    <SectionCurve edge="bottom" fill="#f5f0f6" />
     <div className="relative left-1/2 z-10 grid h-[min(82vw,980px)] min-h-[680px] w-screen -translate-x-1/2 grid-cols-[35%_16.25%_16.25%_16.25%_16.25%] gap-2 overflow-hidden py-2 pl-2 pr-[clamp(24px,4vw,64px)] max-lg:grid-cols-[35%_32.5%_32.5%] max-sm:left-0 max-sm:h-[620px] max-sm:min-h-0 max-sm:w-full max-sm:translate-x-0 max-sm:grid-cols-2 max-sm:gap-2 max-sm:pr-5" style={{ backgroundColor }}>
       <div className="flex flex-col justify-center rounded-[12px] p-[clamp(22px,4vw,58px)] max-sm:col-span-2 max-sm:min-h-[210px] max-sm:p-6" style={{ color: textColor }}>
         <WritingTitle className="text-[clamp(42px,5.8vw,82px)] font-normal leading-none tracking-[-.055em]" style={{ color: textColor }}>{text.gallery}</WritingTitle>
