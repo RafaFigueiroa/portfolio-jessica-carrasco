@@ -4,7 +4,7 @@ export const copy = {
   "en": {
     "languageName": "English",
     "about": "ABOUT",
-    "gallery": "gallery",
+    "gallery": "GALLERY",
     "contact": "WORK WITH ME",
     "studentArtworkNav": "STUDENTS",
     "paintNightNav": "PAINT NIGHT",
